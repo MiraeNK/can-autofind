@@ -1,0 +1,15 @@
+# Kinco FD / CD / JD Series CANopen CiA-402 Servo Drives
+# Common in industrial AGV/AMR platforms (single-axis or dual-axis models).
+
+id: kinco_cia402
+vendor: "Kinco"
+model_family: "FD / CD / JD Series CANopen Servo"
+protocol: canopen
+dual_channel: false
+default_bitrates: [500000, 1000000, 250000, 125000]
+vendor_ids: []
+product_codes: []
+device_name_regex: "(?i)(kinco|fd1[234]|cd4|jd)"
+require_cia402: false
+recommended_ros2_driver: "ros2_canopen (canopen_402_driver)"
+notes: "Standard CiA-402 servo drive. Velocity unit is often DEC counts (check 0x60FF scaling in Kinco manual)."

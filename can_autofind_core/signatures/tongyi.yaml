@@ -1,0 +1,19 @@
+# TongYi Automation IxLII Low-Voltage CANopen Servo Drive
+# Verified field hardware: Polebot AMR differential drive (Node 10 right, Node 11 left @ 500 kbps).
+#
+# Manual wiring quick reference:
+#   RJ45 CAN port -> extract CANH, CANL, GND -> USB-CAN (SocketCAN can0 @ 500000 bps).
+#   Profile Velocity (mode 3): RPDO3 (0x400+node) = int32 0.1 RPM, TPDO3 (0x380+node) = actual 0.1 RPM.
+
+id: tongyi_ixlii
+vendor: "TongYi Automation"
+model_family: "IxLII Series CANopen Servo Drive"
+protocol: canopen
+dual_channel: false
+default_bitrates: [500000, 250000, 1000000]
+vendor_ids: []
+product_codes: []
+device_name_regex: "(?i)(tongyi|ixlii|ixl|tyzdh)"
+require_cia402: false
+recommended_ros2_driver: "tongyi_canopen_driver (https://github.com/MiraeNK/tongyi_canopen_driver)"
+notes: "Single-axis per Node ID (typically 2 drives per differential AMR). CiA-402 Profile Velocity unit = 0.1 RPM."

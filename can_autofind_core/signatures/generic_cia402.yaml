@@ -1,0 +1,16 @@
+# Catch-all fallback for any standard CiA-402 CANopen motor controller
+# Matches when Object 0x1000:00 lower 16 bits == 402 (0x0192) and no vendor-specific
+# YAML matched first (e.g., Maxon EPOS4, Elmo, Faulhaber, Oriental Motor CANopen, Copley).
+
+id: generic_cia402
+vendor: "Generic CiA-402 Vendor"
+model_family: "Standard CiA-402 CANopen Motion Drive"
+protocol: canopen
+dual_channel: false
+default_bitrates: [500000, 250000, 1000000, 125000]
+vendor_ids: []
+product_codes: []
+device_name_regex: ""
+require_cia402: true
+recommended_ros2_driver: "ros2_canopen (canopen_402_driver + ros2_control)"
+notes: "Standard CiA-402 drive detected via 0x1000 profile=402. Capture a vendor signature with `can-autofind scan --save-signature <name>.yaml`."

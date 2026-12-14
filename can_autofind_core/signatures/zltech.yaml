@@ -1,0 +1,15 @@
+# ZLTECH ZLAC8015D / ZLAC8030L Dual-Channel Hub Motor CANopen Controllers
+# Widely used in ROS 2 indoor/outdoor differential-drive AMRs.
+
+id: zltech_zlac
+vendor: "ZLTECH"
+model_family: "ZLAC8015D / ZLAC8030L Dual Hub Servo"
+protocol: canopen
+dual_channel: true
+default_bitrates: [500000, 250000, 1000000, 125000]
+vendor_ids: []
+product_codes: []
+device_name_regex: "(?i)(zltech|zlac80)"
+require_cia402: false
+recommended_ros2_driver: "ros2_canopen (or custom dual-channel CiA-402)"
+notes: "Dual-channel hub motor controller (1 Node ID controls left & right hub wheels via 0x60FF / 0x68FF or combined 32-bit registers)."

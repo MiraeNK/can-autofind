@@ -1,0 +1,15 @@
+# VESC / Flipsky / Trampa 29-bit Extended CAN Controllers
+# Detected passively via 29-bit STATUS_1..5 broadcast frames.
+
+id: vesc_can
+vendor: "VESC Project"
+model_family: "VESC / Flipsky / Trampa BLDC Controller"
+protocol: vesc
+dual_channel: false
+default_bitrates: [500000, 250000, 1000000]
+vendor_ids: []
+product_codes: []
+device_name_regex: "(?i)vesc"
+require_cia402: false
+recommended_ros2_driver: "vesc_driver (or ros2_socketcan bridge)"
+notes: "29-bit Extended CAN frames. Default VESC CAN bitrate is 500 kbps."

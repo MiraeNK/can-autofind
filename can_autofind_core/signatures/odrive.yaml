@@ -1,0 +1,15 @@
+# ODrive Pro / S1 / v3 CANSimple Motor Controllers
+# Detected passively via 11-bit Heartbeat frames ((node_id << 5) | 0x001).
+
+id: odrive_cansimple
+vendor: "ODrive Robotics"
+model_family: "ODrive v3 / Pro / S1 (CANSimple)"
+protocol: odrive_cansimple
+dual_channel: false
+default_bitrates: [250000, 500000, 1000000]
+vendor_ids: []
+product_codes: []
+device_name_regex: "(?i)odrive"
+require_cia402: false
+recommended_ros2_driver: "odrive_ros2_control"
+notes: "Uses ODrive CANSimple 11-bit protocol (default bitrate 250 kbps on v3/Pro, 500 kbps common)."

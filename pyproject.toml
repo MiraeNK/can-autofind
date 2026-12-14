@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "can-autofind"
+version = "0.1.0"
+description = "Safe automated CAN bus bitrate detection, multi-protocol device fingerprinting, and ROS 2 discovery for industrial motor drivers on Linux SocketCAN."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Hafizh Husaini", email = "miraenk7@gmail.com" },
+]
+keywords = [
+    "can-bus",
+    "socketcan",
+    "canopen",
+    "cia402",
+    "ros2",
+    "robotics",
+    "amr",
+    "agv",
+    "motor-driver",
+    "roboteq",
+    "tongyi",
+    "auto-baud",
+    "industrial-automation",
+    "linux",
+    "canable",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Manufacturing",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Robotics",
+    "Topic :: System :: Hardware :: Hardware Drivers",
+]
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/MiraeNK/can-autofind"
+Repository = "https://github.com/MiraeNK/can-autofind"
+Issues = "https://github.com/MiraeNK/can-autofind/issues"
+
+[project.scripts]
+can-autofind = "can_autofind_core.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["can_autofind_core*"]
+
+[tool.setuptools.package-data]
+can_autofind_core = ["signatures/*.yaml"]
+
+[tool.ruff]
+line-length = 145
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

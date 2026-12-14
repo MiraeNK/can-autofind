@@ -1,0 +1,21 @@
+# =============================================================================
+# 99-can-autofind.rules — Linux udev rules for common USB-to-CAN adapters
+# Install manually:
+#   sudo cp scripts/99-can-autofind.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+# =============================================================================
+
+# CANable / candleLight / LC_CANABLE_V1.1 / Innomaker USB2CAN (gs_usb SocketCAN)
+SUBSYSTEM=="usb", ATTR{idVendor}=="1d50", ATTR{idProduct}=="606f", MODE="0666", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="2323", MODE="0666", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="16d0", ATTR{idProduct}=="0f30", MODE="0666", TAG+="uaccess"
+
+# PEAK-System PCAN-USB & PCAN-USB FD
+SUBSYSTEM=="usb", ATTR{idVendor}=="0c72", ATTR{idProduct}=="000c", MODE="0666", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="0c72", ATTR{idProduct}=="0012", MODE="0666", TAG+="uaccess"
+
+# Kvaser Leaf Light v2
+SUBSYSTEM=="usb", ATTR{idVendor}=="0bfd", ATTR{idProduct}=="0120", MODE="0666", TAG+="uaccess"
+
+# Serial SLCAN USB-CAN dongles (allow non-root access to /dev/ttyACM* / ttyUSB*)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", MODE="0666", GROUP="dialout"

@@ -1,0 +1,39 @@
+# =============================================================================
+# can_autofind_params.yaml — Manual & Automated Discovery Configuration (ROS 2)
+# =============================================================================
+# Quick manual overrides:
+#   - Set `interface: "can0"` to bind a specific SocketCAN adapter.
+#   - Set `fixed_bitrate: 250000` (e.g. Roboteq) or `500000` (e.g. TongYi)
+#     to skip auto-baud sweeping and jump straight to device fingerprinting.
+#   - Set `allow_active_probe: false` for strict 100% passive listen-only mode.
+# =============================================================================
+
+can_autofind_node:
+  ros__parameters:
+    # Target Linux SocketCAN interface ("" = auto-pick first physical can* device)
+    interface: ""
+
+    # 0 = automatic 2-stage bitrate detection; set >0 (e.g. 250000) for manual rate
+    fixed_bitrate: 0
+
+    # Candidate bitrates tried in order during auto-baud detection
+    bitrates: [500000, 250000, 1000000, 125000, 800000, 100000]
+
+    # Passive listen-only dwell time per candidate bitrate (seconds)
+    listen_window_s: 1.0
+
+    # Extra frame capture window after locking bitrate (seconds)
+    capture_window_s: 0.8
+
+    # Allow safe read-only SYNC + SDO 0x1000/0x1018/0x1008 queries if bus is silent
+    allow_active_probe: true
+
+    # CANopen Node ID range to scan via read-only SDO (keep 1..16 for fast startup)
+    node_scan_min: 1
+    node_scan_max: 16
+
+    # Optional output file path to persist the discovered bus topology (YAML/JSON)
+    export_path: "/tmp/can_autofind_bus_profile.yaml"
+
+    # Optional directory containing additional custom vendor signature YAML files
+    extra_signatures_dir: ""

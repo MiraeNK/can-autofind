@@ -1,0 +1,7 @@
+# Enforce Unix LF line endings so shell scripts and configs always run cleanly on Linux (Fedora/Ubuntu/Jetson)
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf

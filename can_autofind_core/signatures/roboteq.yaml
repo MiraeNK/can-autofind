@@ -1,0 +1,23 @@
+# Roboteq Brushless / Brushed Motor Controllers (Gen4 RoboG4 & Gen3 NxtGen)
+# Verified field hardware: Roboteq FBLG2360T Dual-Channel 2x60A 60V @ 250 kbps.
+#
+# Manual wiring quick reference (FBLG2360T DB25 Port P1):
+#   Pin 20 = CANH | Pin 8 = CANL | Pin 5 or 13 = CAN GND (do NOT use chassis shield GND)
+#   Terminate CANH <-> CANL with 120 Ohm at both bus ends (~60 Ohm powered off).
+#   Ensure Rear PwrCtrl tab gets 12-60V via SW1, and check Front STO jumper status.
+#
+# Tip: Run `can-autofind scan --save-signature roboteq_local.yaml` on your live drive
+# to record its exact 0x1018:01 Vendor ID and 0x1018:02 Product Code.
+
+id: roboteq_canopen
+vendor: "Roboteq (Nidec)"
+model_family: "FBLG2360T / FBL / SBL / HBL Dual-Channel BLDC"
+protocol: canopen
+dual_channel: true
+default_bitrates: [250000, 500000, 125000, 1000000]
+vendor_ids: []
+product_codes: []
+device_name_regex: "(?i)(roboteq|fblg|fbl2|sblg|sbl2|hblg|hbl2|mbl|mdc|sdc|hdc|ldc|fim|gim|rgbl)"
+require_cia402: false
+recommended_ros2_driver: "roboteq_canopen_driver (or ros2_canopen proxy)"
+notes: "Dual-channel controller (1 Node ID controls Ch1 & Ch2). Native objects: 0x2002 Speed RPM, 0x2104 Encoder Counter 32-bit; CiA-402 Ch1=0x60xx, Ch2=0x68xx."

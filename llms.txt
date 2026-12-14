@@ -1,0 +1,50 @@
+# can-autofind
+
+> Safe automated CAN bus bitrate detection, multi-protocol industrial motor driver fingerprinting, and ROS 2 discovery for Linux SocketCAN (`can0`, USB-to-CAN adapters like CANable `gs_usb`, PEAK PCAN-USB, Kvaser, Jetson `mttcan`).
+
+## Project Summary
+
+- **Repository:** https://github.com/MiraeNK/can-autofind
+- **License:** MIT
+- **Languages & Frameworks:** Python 3.10+, Linux SocketCAN (`socket.AF_CAN`), ROS 2 (Humble, Jazzy), CANopen (CiA-301 / CiA-402), ODrive CANSimple, VESC 29-bit CAN, SAE J1939.
+- **Primary Problem Solved:** Eliminates manual bitrate guessing and unsafe bus probing when connecting industrial BLDC/servo motor controllers (Roboteq FBLG2360T, TongYi IxLII, Kinco, ZLTECH, ODrive, VESC, Maxon, Elmo) to Linux or ROS 2 systems via USB-to-CAN adapters.
+- **Safety Invariant:** Strictly read-only. Never writes CiA-402 controlwords, velocity/torque targets, or NMT reset frames. Stage 1 uses passive `listen-only on`; Stage 2 uses `one-shot on` + `restart-ms 100` with read-only `SYNC (0x080)` and SDO Upload `0x1000:00`.
+
+## Core Modules
+
+- `can_autofind_core/adapter_discovery.py`: Scans `/sys/class/net` for `ARPHRD_CAN` (`280`) devices, resolves USB VID:PID & kernel driver (`gs_usb`, `peak_usb`, `kvaser_usb`, `mttcan`), and detects unattached `slcan` serial ports.
+- `can_autofind_core/link_manager.py`: Wraps Linux `ip link` with graceful fallback for adapters lacking `one-shot` or `listen-only` ctrlmodes and parses `ip -details -statistics link show` error counters.
+- `can_autofind_core/transport.py`: Zero-dependency native Linux `socket.AF_CAN` raw CAN transport plus `MockCanTransport` for deterministic offline testing.
+- `can_autofind_core/baud_scanner.py`: Two-stage safe auto-baud detector (`passive_listen_only` -> `active_one_shot_ack` / `active_sdo_probe`).
+- `can_autofind_core/protocols/canopen_probe.py`: Passive Heartbeat/TPDO analyzer and full CANopen SDO Upload client (Expedited + Segmented transfers) querying `0x1000`, `0x1008`, `0x1009`, `0x100A`, `0x1018:01..04`, and `0x6502`.
+- `can_autofind_core/protocols/odrive_probe.py`: Passive ODrive CANSimple 11-bit Heartbeat detector.
+- `can_autofind_core/protocols/vesc_probe.py`: Passive VESC 29-bit Extended CAN status detector.
+- `can_autofind_core/protocols/j1939_probe.py`: Passive SAE J1939 29-bit Address Claim / PGN detector.
+- `can_autofind_core/fingerprint.py`: Loads `can_autofind_core/signatures/*.yaml` and scores device matches by exact `VendorID + ProductCode`, `device_name_regex`, and `CiA-402` profile fallback.
+- `can_autofind_core/exporter.py`: Exports `BusProfile` to YAML/JSON, generates standalone manual `ip link` bring-up scripts, and captures live devices into reusable YAML signatures.
+- `can_autofind_core/cli.py`: CLI entry point (`can-autofind adapters | scan | signatures`).
+
+## ROS 2 Package (`can_autofind_ros2`)
+
+- `can_autofind_ros2/can_autofind_ros2/discovery_node.py`: Publishes latched JSON `BusProfile` on `/can_autofind/bus_profile` (`std_msgs/msg/String`), `/diagnostics` (`diagnostic_msgs/msg/DiagnosticArray`), and exposes `/can_autofind/rescan` (`std_srvs/srv/Trigger`).
+- `can_autofind_ros2/config/can_autofind_params.yaml`: Manual override parameters (`interface`, `fixed_bitrate`, `bitrates`, `allow_active_probe`, `node_scan_min/max`, `export_path`).
+- `can_autofind_ros2/launch/can_autofind.launch.py`: ROS 2 launch file with CLI argument overrides.
+
+## Built-in Motor Driver Signatures (`can_autofind_core/signatures/`)
+
+- `roboteq.yaml`: Roboteq FBLG2360T / FBL / SBL / HBL dual-channel BLDC controllers (default 250k/500k).
+- `tongyi.yaml`: TongYi Automation IxLII CiA-402 servo drives (default 500k).
+- `kinco.yaml`: Kinco FD/CD/JD CiA-402 servo drives.
+- `zltech.yaml`: ZLTECH ZLAC8015D / ZLAC8030L dual-channel hub motor drives.
+- `odrive.yaml`: ODrive v3 / Pro / S1 CANSimple controllers.
+- `vesc.yaml`: VESC / Flipsky / Trampa 29-bit CAN controllers.
+- `generic_cia402.yaml`: Generic fallback for any CiA-402 motor drive (`0x1000` profile `402`).
+
+## Key CLI Commands
+
+- `can-autofind adapters`
+- `can-autofind scan --export discovered_bus.yaml`
+- `can-autofind scan --interface can0 --bitrate 250000 --no-sudo`
+- `can-autofind scan --passive-only`
+- `can-autofind scan --save-signature custom_drive.yaml`
+- `can-autofind signatures`
