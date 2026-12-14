@@ -7,8 +7,8 @@ multi-protocol read-only probes -> YAML motor driver signature matching.
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 from .adapter_discovery import discover_adapters
 from .baud_scanner import DEFAULT_BITRATES, BaudScanner
@@ -58,8 +58,10 @@ class CanBusDiscoveryEngine:
                 return BusProfile(
                     interface="none",
                     warnings=[
-                        "No SocketCAN interface found under /sys/class/net. "
-                        "Plug in a USB-CAN adapter (e.g. CANable gs_usb) or attach slcan via slcand."
+                        (
+                            "No SocketCAN interface found under /sys/class/net. "
+                            "Plug in a USB-CAN adapter (e.g. CANable gs_usb) or attach slcan via slcand."
+                        )
                     ],
                 )
             selected_adapter = sock_adapters[0]

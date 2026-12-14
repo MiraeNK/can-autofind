@@ -14,10 +14,10 @@ DEFAULT_PROBES: list[ProtocolProbe] = [
 ]
 
 __all__ = [
-    "ProtocolProbe",
-    "CanopenProbe",
-    "ODriveProbe",
-    "VescProbe",
-    "J1939Probe",
     "DEFAULT_PROBES",
+    "CanopenProbe",
+    "J1939Probe",
+    "ODriveProbe",
+    "ProtocolProbe",
+    "VescProbe",
 ]

@@ -102,10 +102,9 @@ def match_device(
             conf = "high"
 
         # 2) Device name regex match (0x1008 or passive protocol name)
-        if sig.device_name_regex and device.device_name:
-            if re.search(sig.device_name_regex, device.device_name):
-                score = max(score, 85 if vid_match else 75)
-                conf = "exact" if vid_match else "high"
+        if sig.device_name_regex and device.device_name and re.search(sig.device_name_regex, device.device_name):
+            score = max(score, 85 if vid_match else 75)
+            conf = "exact" if vid_match else "high"
 
         # 3) Generic CiA-402 fallback (0x1000 lower 16 bits == 402)
         if score == 0 and sig.require_cia402 and device.cia_profile == 402:

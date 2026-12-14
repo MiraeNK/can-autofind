@@ -16,11 +16,11 @@ from .models import (
 )
 
 __all__ = [
-    "__version__",
     "BaudDetectionResult",
     "BusProfile",
     "CanAdapter",
     "CanFrame",
     "DiscoveredDevice",
     "DriverSignature",
+    "__version__",
 ]
